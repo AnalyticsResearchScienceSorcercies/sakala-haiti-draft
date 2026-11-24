@@ -1,0 +1,25 @@
+# Keeps the "Sakala Haiti" Supabase project from auto-pausing on the free plan
+# (it pauses after ~7 days with no database activity, which takes Ekip and every
+# /f/ form offline). Reads one public form row through the `f` edge function,
+# the same unauthenticated GET the site itself makes.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 13 */3 * *"   # every 3 days, 13:17 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the form engine
+        run: |
+          code=$(curl -s -o /tmp/r.json -w "%{http_code}" --max-time 60 \
+            "https://itnmcxemdpauemsnesln.supabase.co/functions/v1/f/kaye")
+          echo "HTTP $code"
+          head -c 200 /tmp/r.json; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase ping failed (HTTP $code). The project may be paused; restore it in the Supabase dashboard."
+            exit 1
+          fi
