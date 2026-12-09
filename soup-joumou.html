@@ -4,8 +4,15 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Konbit Soup Joumou - BARSS Haiti</title>
-<meta name="description" content="Konbit Soup Joumou: a live tracker of USDC donations toward the 750 USD goal, matched dollar for dollar by Bousol."/>
-<meta name="robots" content="noindex, nofollow"/>
+<meta name="description" content="Give US$3.75, Bousol adds US$3.75. Help SAKALA share 400 more bowls of soup joumou before December 15."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://konkret-haiti.com/soup-joumou.html"/>
+<meta property="og:title" content="Join SAKALA for Konbit Soup Joumou"/>
+<meta property="og:description" content="Give US$3.75, Bousol adds US$3.75. Help SAKALA share 400 more bowls of soup joumou before December 15."/>
+<meta property="og:image" content="https://konkret-haiti.com/img/soup-joumou-og.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Slab:wght@400;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
@@ -21,16 +28,21 @@
   .sj-panel .k { font-family:'Courier Prime',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--voice-green); margin-bottom:12px; }
   .sj-panel h3 { font-family:'Anton',sans-serif; font-size:24px; text-transform:uppercase; color:var(--bone); line-height:1.05; margin-bottom:12px; }
   .sj-panel p { font-family:'Lora',serif; font-size:14px; color:var(--parchment); line-height:1.7; margin-bottom:14px; }
-  .sj-qr { border:1px dashed rgba(200,163,65,.5); padding:26px 18px; text-align:center; font-family:'Courier Prime',monospace; font-size:12px; color:#C8A341; margin:8px 0 18px; }
+  .sj-qr { display:flex; gap:18px; align-items:center; margin:6px 0 18px; }
+  .sj-qr img { width:150px; height:150px; background:#fff; padding:6px; flex:none; }
+  .sj-btn { display:inline-block; background:#0b6bcb; color:#fff; font-family:'Roboto Slab',serif; font-weight:700; font-size:15px; padding:12px 18px; text-decoration:none; }
+  .sj-btn:hover { background:#0a5cae; }
+  .sj-math { font-family:'Courier Prime',monospace; font-size:12.5px; color:var(--bone); background:#0d0d0d; border:1px solid #1a1a1a; padding:14px 16px; margin:0 0 16px; line-height:1.8; }
+  .sj-flyer { max-width:520px; margin:0 auto; text-align:center; }
+  .sj-flyer img { width:100%; height:auto; display:block; border:1px solid #1f1f1f; }
+  @media (max-width:540px){ .sj-qr{ flex-direction:column; align-items:flex-start; } }
   .sj-steps { font-family:'Lora',serif; font-size:14px; color:var(--parchment); line-height:1.7; padding-left:20px; margin:0 0 14px; }
   .sj-steps b { color:var(--bone); }
   .sj-note { font-family:'Courier Prime',monospace; font-size:11px; color:rgba(244,239,226,.45); line-height:1.6; }
-  .sj-preview { background:#C8A341; color:#0a0a0a; font-family:'Courier Prime',monospace; font-size:12px; letter-spacing:1px; text-align:center; padding:8px 14px; }
+  .sj-unused { background:#C8A341; color:#0a0a0a; font-family:'Courier Prime',monospace; font-size:12px; letter-spacing:1px; text-align:center; padding:8px 14px; }
 </style>
 </head>
 <body>
-
-<div class="sj-preview">PREVIEW PAGE &middot; not yet public &middot; testing the donation tracker</div>
 
 <!-- NAV -->
 <nav class="kn-nav">
@@ -70,9 +82,9 @@
 <!-- PAGE HEADER -->
 <header class="kn-page-header" style="background: linear-gradient(rgba(10,10,10,.80), rgba(10,10,10,.93)), url('photos/pepiniere-sacs.jpg') center 30% / cover; padding-top: 72px; padding-bottom: 56px;">
   <div class="container">
-    <span class="t-label" style="display:block; margin-bottom: 14px;">January 1 &middot; Independence Day</span>
+    <span class="t-label" style="display:block; margin-bottom: 14px;">Before December 15 &middot; Bousol doubles every gift</span>
     <h1 class="t-h1 mb-16">Konbit Soup Joumou</h1>
-    <p class="t-body" style="max-width: 640px; color: rgba(244,239,226,.6);">Every January 1, Haiti eats soup joumou to mark the independence won in 1804. This konbit raises 750 USD, and Bousol matches every dollar given, up to 750 USDC. The tracker below updates on its own as gifts arrive.</p>
+    <p class="t-body" style="max-width: 640px; color: rgba(244,239,226,.6);">Every January 1, Haiti eats soup joumou to mark the independence won in 1804. SAKALA is raising funds to share 400 more bowls with our community, and Bousol matches every gift, up to US$750. The tracker below updates on its own as gifts arrive.</p>
   </div>
 </header>
 
@@ -82,22 +94,39 @@
     <div class="sj-wrap">
 
       <div class="sj-frame">
-        <iframe src="https://bousol-fundraising.vercel.app/?c=konbit-soup-joumou&amp;theme=light" loading="lazy" title="Konbit Soup Joumou donation tracker"></iframe>
+        <iframe src="https://sakala.bousolapp.com/?c=konbit-soup-joumou&amp;theme=light" loading="lazy" title="Konbit Soup Joumou donation tracker"></iframe>
       </div>
 
       <div class="sj-panel">
-        <div class="k">Give in USDC</div>
-        <h3>How to give</h3>
-        <div class="sj-qr">Donation QR code coming soon</div>
+        <div class="k">Give in the Bousol app</div>
+        <h3>One bowl = US$3.75</h3>
+        <div class="sj-math">200 friends &times; US$3.75 = US$750<br>+ US$750 from Bousol<br>= US$1,500 &middot; 400 more bowls</div>
+        <div class="sj-qr">
+          <img src="img/soup-joumou-qr.png" alt="QR code: pay SAKALA's Konbit Soup Joumou request in the Bousol app" width="150" height="150">
+          <div>
+            <p style="margin-bottom:12px;">On a computer, scan the code with your phone. On a phone, tap the button.</p>
+            <a class="sj-btn" href="https://wallet.bousol.app/pi/pi_A2H0yzd6_Ns?t=pi_live_v-DTyUTZ_talzGL_fLpkqnM2dmlBPj3h" target="_blank" rel="noopener">Give in Bousol &rarr;</a>
+          </div>
+        </div>
         <ol class="sj-steps">
-          <li>Scan the code from a wallet that holds <b class="notranslate" translate="no">USDC on Stellar</b>.</li>
-          <li>Add the memo <b class="notranslate" translate="no">SOUP</b>. Without it, the tracker can't count your gift.</li>
-          <li>Send. Your gift appears in the tracker within a minute or two.</li>
+          <li><b>Install Bousol</b> on your phone: <a href="https://bousolapp.com/download" target="_blank" rel="noopener" style="color:var(--voice-green);">bousolapp.com/download</a>.</li>
+          <li><b>Scan the code</b> or tap the button. The request is from <span class="notranslate" translate="no">Sant Kominot&egrave; Alt&egrave;natif ak Lap&egrave;</span>, SAKALA's full name.</li>
+          <li><b>Choose your amount</b> in USDC and send. Your gift shows in the tracker within a few minutes.</li>
         </ol>
-        <p class="sj-note">Only USDC with the memo <span class="notranslate" translate="no">SOUP</span>, sent on or after December 7, 2026, counts toward the goal and the Bousol match.</p>
+        <p class="sj-note">Gifts go straight to SAKALA's Bousol wallet in Haiti.</p>
         <p class="sj-note" style="margin-top:12px;">Want a tax-deductible gift in the U.S. instead? Use the <a href="don.html" style="color:var(--voice-green);">donate page</a>.</p>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- FLYER -->
+<section class="section bg-near" style="padding-top:0;">
+  <div class="container">
+    <div class="sj-flyer">
+      <span class="t-label" style="display:block; margin-bottom:14px;">Share the flyer</span>
+      <img src="img/soup-joumou-flyer.jpg" alt="Konbit Soup Joumou flyer: 400 more bowls, US$3.75 each, Bousol doubles the gift, before December 15" loading="lazy" width="900" height="1470">
     </div>
   </div>
 </section>
